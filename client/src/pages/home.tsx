@@ -1,22 +1,22 @@
 import { useState, useEffect } from "react";
-import { ManDoodle, WomanDoodle, Phone, Flower, FloatingHeart } from "@/components/anniversary/characters";
+import { ManDoodle, WomanDoodle, Flower, FloatingHeart } from "@/components/anniversary/characters";
 import { motion, AnimatePresence } from "framer-motion";
 
-type Stage = "initial" | "ringing" | "answered" | "woman_talks" | "man_talks" | "both_smile" | "flowers" | "message";
+type Stage = "initial" | "man_waves" | "woman_waves" | "approach" | "hug" | "both_smile" | "flowers" | "message";
 
 export default function AnniversaryScene() {
   const [stage, setStage] = useState<Stage>("initial");
 
   useEffect(() => {
-    // Animation Timeline
+    // New Animation Timeline
     const timeline: { t: number; s: Stage }[] = [
-      { t: 500, s: "ringing" },
-      { t: 2500, s: "answered" },
-      { t: 3500, s: "woman_talks" },
-      { t: 5500, s: "man_talks" },
+      { t: 500, s: "man_waves" },
+      { t: 2500, s: "woman_waves" },
+      { t: 4500, s: "approach" },
+      { t: 5500, s: "hug" },
       { t: 7500, s: "both_smile" },
-      { t: 9000, s: "flowers" },
-      { t: 11000, s: "message" },
+      { t: 9500, s: "flowers" },
+      { t: 11500, s: "message" },
     ];
 
     const timeouts = timeline.map(({ t, s }) => 
@@ -45,26 +45,21 @@ export default function AnniversaryScene() {
             exit={{ opacity: 0, y: -50, scale: 0.9 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
           >
-            {/* Phone (Only visible in early stages) */}
-            {(stage === "ringing" || stage === "initial") && (
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-125 sm:scale-150">
-                <Phone ringing={stage === "ringing"} />
-              </div>
-            )}
-
             {/* Man Character */}
             <div className="relative z-10 scale-90 sm:scale-100">
               <ManDoodle 
-                isTalking={stage === "man_talks"} 
-                isSmiling={stage === "both_smile" || stage === "flowers"} 
+                isTalking={stage === "man_waves"} 
+                isWaving={stage === "man_waves"}
+                isHugging={stage === "hug" || stage === "both_smile" || stage === "flowers"}
+                isSmiling={stage === "both_smile" || stage === "flowers" || stage === "hug"} 
               />
-              {stage === "man_talks" && (
+              {stage === "man_waves" && (
                 <motion.div 
                   initial={{ opacity: 0, scale: 0, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   className="absolute -top-20 -right-4 sm:-top-24 sm:-right-12 bg-white border-2 border-black rounded-[2rem] p-3 sm:p-4 shadow-lg min-w-[120px] sm:min-w-[140px] text-center font-bold z-20"
                 >
-                  <p className="text-lg sm:text-xl">Hey love! ❤️</p>
+                  <p className="text-lg sm:text-xl">Hi beautiful! ❤️</p>
                   <div className="absolute bottom-0 left-4 w-4 h-4 bg-white border-r-2 border-b-2 border-black transform rotate-45 translate-y-1/2"></div>
                 </motion.div>
               )}
@@ -73,16 +68,18 @@ export default function AnniversaryScene() {
             {/* Woman Character */}
             <div className="relative z-10 scale-90 sm:scale-100">
               <WomanDoodle 
-                isTalking={stage === "woman_talks"} 
-                isSmiling={stage === "both_smile" || stage === "flowers"} 
+                isTalking={stage === "woman_waves"} 
+                isWaving={stage === "woman_waves"}
+                isHugging={stage === "hug" || stage === "both_smile" || stage === "flowers"}
+                isSmiling={stage === "both_smile" || stage === "flowers" || stage === "hug"} 
               />
-               {stage === "woman_talks" && (
+               {stage === "woman_waves" && (
                 <motion.div 
                   initial={{ opacity: 0, scale: 0, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   className="absolute -top-20 -left-4 sm:-top-24 sm:-left-12 bg-white border-2 border-black rounded-[2rem] p-3 sm:p-4 shadow-lg min-w-[120px] sm:min-w-[140px] text-center font-bold z-20"
                 >
-                  <p className="text-lg sm:text-xl">Hello! 💕</p>
+                  <p className="text-lg sm:text-xl">Hello love! 💕</p>
                   <div className="absolute bottom-0 right-4 w-4 h-4 bg-white border-r-2 border-b-2 border-black transform rotate-45 translate-y-1/2"></div>
                 </motion.div>
               )}

@@ -1,23 +1,36 @@
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
 
-export const ManDoodle = ({ isTalking, isSmiling }: { isTalking: boolean; isSmiling: boolean }) => (
-  <svg viewBox="0 0 200 300" className="w-48 h-72 md:w-64 md:h-96 drop-shadow-xl filter" style={{ filter: "url(#rough-paper)" }}>
+export const ManDoodle = ({ isTalking, isSmiling, isWaving, isHugging }: { isTalking: boolean; isSmiling: boolean; isWaving: boolean; isHugging: boolean }) => (
+  <svg viewBox="0 0 200 350" className="w-48 h-72 md:w-64 md:h-96 drop-shadow-xl filter" style={{ filter: "url(#rough-paper)" }}>
+    <defs>
+      <filter id="rough-paper">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise"/>
+        <feDiffuseLighting in="noise" lightingColor="white" surfaceScale="2">
+          <feDistantLight azimuth="45" elevation="60"/>
+        </feDiffuseLighting>
+      </filter>
+    </defs>
+    
     {/* Body */}
     <motion.path
-      d="M60,180 Q50,280 60,300 M140,180 Q150,280 140,300 M60,180 L140,180 L140,300 L60,300 Z"
+      d="M60,180 Q50,280 60,320 M140,180 Q150,280 140,320 M60,180 L140,180 L140,320 L60,320 Z"
       fill="#4A90E2"
       stroke="black"
       strokeWidth="3"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      animate={isHugging ? { x: 40 } : { x: 0 }}
     />
     
     {/* Head */}
-    <circle cx="100" cy="120" r="40" fill="white" stroke="black" strokeWidth="3" />
+    <motion.circle 
+      cx="100" cy="120" r="40" fill="white" stroke="black" strokeWidth="3" 
+      animate={isHugging ? { x: 40 } : { x: 0 }}
+    />
     
     {/* Eyes */}
-    <motion.g animate={isSmiling ? { scaleY: 0.1 } : { scaleY: 1 }} style={{ transformOrigin: "100px 115px" }}>
+    <motion.g 
+      animate={isSmiling ? { scaleY: 0.1, x: isHugging ? 40 : 0 } : { scaleY: 1, x: isHugging ? 40 : 0 }} 
+      style={{ transformOrigin: "100px 115px" }}
+    >
         <circle cx="85" cy="115" r="3" fill="black" />
         <circle cx="115" cy="115" r="3" fill="black" />
     </motion.g>
@@ -29,7 +42,10 @@ export const ManDoodle = ({ isTalking, isSmiling }: { isTalking: boolean; isSmil
       stroke="black"
       strokeWidth="3"
       strokeLinecap="round"
-      animate={isTalking ? { d: ["M90,135 Q100,145 110,135", "M90,138 Q100,128 110,138", "M90,135 Q100,145 110,135"] } : {}}
+      animate={isTalking ? { 
+        d: ["M90,135 Q100,145 110,135", "M90,138 Q100,128 110,138", "M90,135 Q100,145 110,135"],
+        x: isHugging ? 40 : 0
+      } : { x: isHugging ? 40 : 0 }}
       transition={isTalking ? { repeat: Infinity, duration: 0.3 } : {}}
     />
 
@@ -40,29 +56,52 @@ export const ManDoodle = ({ isTalking, isSmiling }: { isTalking: boolean; isSmil
       stroke="black" 
       strokeWidth="3" 
       strokeLinecap="round"
-      animate={isTalking ? { d: "M60,190 Q30,160 40,140" } : { d: "M60,190 Q30,220 20,200" }}
+      animate={isHugging ? { d: "M60,190 Q100,180 140,190", x: 40 } : (isWaving ? { d: "M60,190 Q30,160 40,130" } : { d: "M60,190 Q30,220 20,200" })}
     />
-    <path d="M140,190 Q170,220 180,200" fill="transparent" stroke="black" strokeWidth="3" strokeLinecap="round" />
+    <motion.path 
+      d="M140,190 Q170,220 180,200" 
+      fill="transparent" 
+      stroke="black" 
+      strokeWidth="3" 
+      strokeLinecap="round" 
+      animate={isHugging ? { d: "M140,190 Q100,180 60,190", x: 40 } : { x: 0 }}
+    />
     
     {/* Legs */}
-    <path d="M80,300 L80,350 M120,300 L120,350" stroke="black" strokeWidth="3" strokeLinecap="round" />
+    <motion.path 
+      d="M80,320 L80,360 M120,320 L120,360" 
+      stroke="black" strokeWidth="3" strokeLinecap="round" 
+      animate={isHugging ? { x: 40 } : { x: 0 }}
+    />
   </svg>
 );
 
-export const WomanDoodle = ({ isTalking, isSmiling }: { isTalking: boolean; isSmiling: boolean }) => (
-  <svg viewBox="0 0 200 300" className="w-48 h-72 md:w-64 md:h-96 drop-shadow-xl">
+export const WomanDoodle = ({ isTalking, isSmiling, isWaving, isHugging }: { isTalking: boolean; isSmiling: boolean; isWaving: boolean; isHugging: boolean }) => (
+  <svg viewBox="0 0 200 350" className="w-48 h-72 md:w-64 md:h-96 drop-shadow-xl">
     {/* Dress */}
-    <path d="M100,160 L50,280 Q100,300 150,280 Z" fill="#FF69B4" stroke="black" strokeWidth="3" strokeLinejoin="round" />
+    <motion.path 
+      d="M100,160 L50,280 Q100,300 150,280 Z" 
+      fill="#FF69B4" stroke="black" strokeWidth="3" strokeLinejoin="round" 
+      animate={isHugging ? { x: -40 } : { x: 0 }}
+    />
     
     {/* Head */}
-    <circle cx="100" cy="120" r="35" fill="white" stroke="black" strokeWidth="3" />
+    <motion.circle 
+      cx="100" cy="120" r="35" fill="white" stroke="black" strokeWidth="3" 
+      animate={isHugging ? { x: -40 } : { x: 0 }}
+    />
     
     {/* Hair */}
-    <path d="M65,120 Q60,80 100,80 Q140,80 135,120" fill="none" stroke="black" strokeWidth="3" />
-    <path d="M65,120 Q50,150 60,160 M135,120 Q150,150 140,160" fill="none" stroke="black" strokeWidth="3" />
+    <motion.g animate={isHugging ? { x: -40 } : { x: 0 }}>
+      <path d="M65,120 Q60,80 100,80 Q140,80 135,120" fill="none" stroke="black" strokeWidth="3" />
+      <path d="M65,120 Q50,150 60,160 M135,120 Q150,150 140,160" fill="none" stroke="black" strokeWidth="3" />
+    </motion.g>
 
     {/* Eyes */}
-    <motion.g animate={isSmiling ? { scaleY: 0.1 } : { scaleY: 1 }} style={{ transformOrigin: "100px 115px" }}>
+    <motion.g 
+      animate={isSmiling ? { scaleY: 0.1, x: isHugging ? -40 : 0 } : { scaleY: 1, x: isHugging ? -40 : 0 }} 
+      style={{ transformOrigin: "100px 115px" }}
+    >
         <circle cx="88" cy="115" r="3" fill="black" />
         <circle cx="112" cy="115" r="3" fill="black" />
     </motion.g>
@@ -74,23 +113,37 @@ export const WomanDoodle = ({ isTalking, isSmiling }: { isTalking: boolean; isSm
       stroke="black"
       strokeWidth="3"
       strokeLinecap="round"
-      animate={isTalking ? { d: ["M92,135 Q100,145 108,135", "M92,138 Q100,128 108,138", "M92,135 Q100,145 108,135"] } : {}}
+      animate={isTalking ? { 
+        d: ["M92,135 Q100,145 108,135", "M92,138 Q100,128 108,138", "M92,135 Q100,145 108,135"],
+        x: isHugging ? -40 : 0
+      } : { x: isHugging ? -40 : 0 }}
       transition={isTalking ? { repeat: Infinity, duration: 0.3 } : {}}
     />
 
     {/* Arms */}
-    <path d="M70,180 Q40,210 30,190" fill="transparent" stroke="black" strokeWidth="3" strokeLinecap="round" />
+    <motion.path 
+      d="M70,180 Q40,210 30,190" 
+      fill="transparent" 
+      stroke="black" 
+      strokeWidth="3" 
+      strokeLinecap="round" 
+      animate={isHugging ? { d: "M70,180 Q100,170 130,180", x: -40 } : { x: 0 }}
+    />
     <motion.path 
       d="M130,180 Q160,210 170,190" 
       fill="transparent" 
       stroke="black" 
       strokeWidth="3" 
       strokeLinecap="round"
-      animate={isTalking ? { d: "M130,180 Q160,150 150,130" } : { d: "M130,180 Q160,210 170,190" }}
+      animate={isHugging ? { d: "M130,180 Q100,170 70,180", x: -40 } : (isWaving ? { d: "M130,180 Q160,150 150,120" } : { d: "M130,180 Q160,210 170,190" })}
     />
 
     {/* Legs */}
-    <path d="M90,280 L90,330 M110,280 L110,330" stroke="black" strokeWidth="3" strokeLinecap="round" />
+    <motion.path 
+      d="M90,280 L90,340 M110,280 L110,340" 
+      stroke="black" strokeWidth="3" strokeLinecap="round" 
+      animate={isHugging ? { x: -40 } : { x: 0 }}
+    />
   </svg>
 );
 

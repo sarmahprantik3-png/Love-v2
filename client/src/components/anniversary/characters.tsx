@@ -58,21 +58,25 @@ export const ManDoodle = ({ isTalking, isSmiling, isWaving, isHugging }: { isTal
       strokeLinecap="round"
       animate={isHugging ? { d: "M60,190 Q100,180 140,190", x: 40 } : (isWaving ? { d: "M60,190 Q30,160 40,130" } : { d: "M60,190 Q30,220 20,200" })}
     />
-    <motion.path 
-      d="M140,190 Q170,220 180,200" 
-      fill="transparent" 
-      stroke="black" 
-      strokeWidth="3" 
-      strokeLinecap="round" 
-      animate={isHugging ? { d: "M140,190 Q100,180 60,190", x: 40 } : { x: 0 }}
-    />
-    
-    {/* Legs */}
-    <motion.path 
-      d="M80,320 L80,360 M120,320 L120,360" 
-      stroke="black" strokeWidth="3" strokeLinecap="round" 
-      animate={isHugging ? { x: 40 } : { x: 0 }}
-    />
+   // Body (rectangle only)
+<motion.path
+  d="M60,180 L140,180 L140,260 L60,260 Z"
+  fill="#4A90E2"
+  stroke="black"
+  strokeWidth="3"
+  animate={isHugging ? { x: 40 } : { x: 0 }}
+/>
+
+// Legs (lines only, no fill)
+<motion.path
+  d="M80,260 L80,320 M120,260 L120,320"
+  fill="none"
+  stroke="black"
+  strokeWidth="3"
+  strokeLinecap="round"
+  animate={isHugging ? { x: 40 } : { x: 0 }}
+/>
+
   </svg>
 );
 

@@ -12,13 +12,14 @@ export const ManDoodle = ({ isTalking, isSmiling, isWaving, isHugging }: { isTal
     </defs>
     
     {/* Body */}
-    <motion.path
-      d="M60,180 Q50,280 60,320 M140,180 Q150,280 140,320 M60,180 L140,180 L140,320 L60,320 Z"
-      fill="#4A90E2"
-      stroke="black"
-      strokeWidth="3"
-      animate={isHugging ? { x: 40 } : { x: 0 }}
-    />
+   <motion.path
+  d="M60,180 L140,180 L140,260 L60,260 Z"
+  fill="#4A90E2"
+  stroke="black"
+  strokeWidth="3"
+  animate={isHugging ? { x: 40 } : { x: 0 }}
+/>
+
     
     {/* Head */}
     <motion.circle 
@@ -58,15 +59,7 @@ export const ManDoodle = ({ isTalking, isSmiling, isWaving, isHugging }: { isTal
       strokeLinecap="round"
       animate={isHugging ? { d: "M60,190 Q100,180 140,190", x: 40 } : (isWaving ? { d: "M60,190 Q30,160 40,130" } : { d: "M60,190 Q30,220 20,200" })}
     />
-   // Body (rectangle only)
-<motion.path
-  d="M60,180 L140,180 L140,260 L60,260 Z"
-  fill="#4A90E2"
-  stroke="black"
-  strokeWidth="3"
-  animate={isHugging ? { x: 40 } : { x: 0 }}
-/>
-
+  
 // Legs (lines only, no fill)
 <motion.path
   d="M80,260 L80,320 M120,260 L120,320"
